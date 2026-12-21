@@ -1,10 +1,9 @@
-numpy # Tested with 2.2.6
-matplotlib # Tested with 3.10.3
-tqdm # Tested with 4.67.1
-astropy # Tested with 7.1.0
-pandas # Tested with 2.3.0
-scipy # Tested with 1.13.1
-pyyaml # Tested with 6.0.2
+numpy # Tested with 2.3.5
+matplotlib # Tested with 3.10.9
+tqdm # Tested with 4.70.1
+astropy # Tested with 7.2.4
+pandas # Tested with 2.3.3
+scipy # Tested with 1.16.3
+pyyaml # Tested with 6.0.4
 
-
-#In addition to the above, you also need the Rubin Science Pipelines. Last tested with the version that was live on the r29.1.1 image on the Rubin Science Platform (RSP).
+#In addition to the above, you also need the Rubin Science Pipelines. Last tested with the version that was live on the r30.0.13 image on the Rubin Science Platform (RSP).
