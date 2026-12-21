@@ -15,6 +15,7 @@ CHANGE LOG
 9 July 2025: Updated a lot of code for DP1. Especially the code around source detection and image subtraction.
 15 January 2026: Added an option to automate saving of results. A lot of bugfixes.
 9 March 2026: Added docstrings.
+18 December 2026: Added `to_legacy` so that you can use this in DP2.
 '''
 
 
@@ -73,8 +74,6 @@ from lsst.ip.diffim.subtractImages import AlardLuptonSubtractTask, AlardLuptonSu
 
 # Forced photometry
 import lsst.meas.base as measBase
-
-
 
 
 
@@ -653,6 +652,41 @@ def open_or_create_csv(filepath):
 
 
 
+
+
+
+
+
+def to_legacy(exposure, copy_wcs = True):
+    '''
+    Since DP2, the science pipelines defaulted to a new image format (e.g., for visit images: `lsst.images._visit_image.VisitImage`). However, DETECT was developed during DP0/DP1, when the image format was `lsst.afw.image._exposure.ExposureF`. This function takes these newer image formats, and converts them into the older formats, so that you can use them in DETECT.
+    '''
+    
+    exposure_legacy = exposure.to_legacy(copy=True)
+    
+    # Copy over WCS as well. This is not done automatically by `image.to_legacy`.
+    # Actually it is done correctly for templates by default? But not calexps/diffs
+    if copy_wcs and np.isnan(exposure_legacy.getWcs().getPixelScale().asDegrees()):
+        fits_wcs = exposure.fits_wcs
+        
+        crpix = geom.Point2D(fits_wcs.wcs.crpix[0], fits_wcs.wcs.crpix[1])
+        crval = geom.SpherePoint(
+            fits_wcs.wcs.crval[0] * geom.degrees,
+            fits_wcs.wcs.crval[1] * geom.degrees,
+        )
+        
+        # fits_wcs.wcs.cd is a 2x2 array when CDi_j is present; fall back to PC * CDELT if needed
+        if fits_wcs.wcs.has_cd():
+            cd_matrix = np.asarray(fits_wcs.wcs.cd, dtype=float)
+        else:
+            cd_matrix = np.asarray(fits_wcs.wcs.pc, dtype=float) * fits_wcs.wcs.cdelt[:, None]
+        
+        wcs_temp = afwGeom.makeSkyWcs(crpix=crpix, crval=crval, cdMatrix=cd_matrix)
+
+        
+        exposure_legacy.setWcs(wcs_temp)
+
+    return exposure_legacy
 
 
 
