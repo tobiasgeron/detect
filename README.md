@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/1005140024.svg)](https://doi.org/10.5281/zenodo.20098337)
 [![ADS](https://img.shields.io/badge/ADS-Paper-blue.svg)](https://ui.adsabs.harvard.edu/abs/2026AJ....172...45G/abstract)
 
-Developed by Tobias Géron at the University of Toronto. Created Summer 2024. Last updated July 2025. This code was last tested using the r29.1.1 image on the RSP. This package is now compatible with DP1. Please see below for a full list of package compatibility.
+Developed by Tobias Géron at the University of Toronto. Created Summer 2024. Last updated December 2026. This code was last tested using the r30.0.13 image on the RSP. This package is now compatible with DP2. Please see below for a full list of package compatibility.
 
 DETECT (Detection Efficiency and Threshold Estimation for Characterization of Transients) was developed to help better quantify detection thresholds with the Rubin pipelines. The current Rubin pipelines search for detections with a simple SNR threshold in difference images. However, this becomes difficult when there is a bright background galaxy, or when the datapoint in question has a magnitude around the detection threshold (~23-24). How confident are we that this detection is real?
 
@@ -13,12 +13,7 @@ This is answered using a series of source injection, image subtraction, and forc
 
 Finally, I am happy to help anyone with using this package and welcome feedback or suggestions for features. Please feel free to contact me at tobias.geron@utoronto.ca. I would also appreciate it if you let me know when you use this code in a publication.
 
-Important note: This code currently works for DP1. I have not yet adapted it for DP2. Work in progress, hopefully soon!
-
-
 ![An overview of the DETECT pipeline.](images/detect_overview.png)
-
-
 
 ### Minimal example
 
@@ -70,15 +65,17 @@ You have two options: either run this locally on your device, but then you would
 ### Package compatibility and versions
 You need access to the Rubin pipelines for this to work. Ideally, you would run it directly on the Rubin Science Platform. 
 
-This code was last tested using the r29.1.1 image on the RSP. It is highly recommended to load a large batch (4 CPU and 16 GB RAM). 
+This code was last tested using the r30.0.13 image on the RSP. It is highly recommended to load a large batch (4 CPU and 16 GB RAM). 
 
 In addition, you'll also need:  
-numpy 2.2.6  
-matplotlib 3.10.3  
-tqdm 4.67.1  
-astropy 7.1.0  
-pandas 2.3.0  
-scipy 1.13.1  
-pyyaml 6.0.2
 
-(Though these are all included in the r29.1.1 image in the correct version, so if you're running this code on the RSP using the correct image, don't worry about it.)
+numpy: 2.3.5  
+pandas: 2.3.3  
+matplotlib: 3.10.9  
+tqdm: 4.70.1  
+astropy: 7.2.4  
+scipy: 1.16.3  
+pyyaml: 6.0.4  
+
+
+(Though these are all included in the r30.0.13 image in the correct version, so if you're running this code on the RSP using the correct image, don't worry about it.)
